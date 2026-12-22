@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yanis Ghalimi, portfolio</title>
+<meta name="description" content="Élève ingénieur en informatique et intelligence artificielle à Centrale Nantes. Je cherche un stage de 5 mois en IA, data science ou machine learning à partir de fin mars 2027.">
+<meta name="theme-color" content="#ffdf3d">
+<link rel="canonical" href="https://wyzae7.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://wyzae7.github.io/">
+<meta property="og:title" content="Yanis Ghalimi, élève ingénieur en IA à Centrale Nantes">
+<meta property="og:description" content="Dessinez un chiffre, mon réseau de neurones le lit. Projets de deep learning, de data et de simulation. Stage de 5 mois recherché dès fin mars 2027.">
+<meta property="og:image" content="https://wyzae7.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/syne-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#projets">Aller aux projets</a>
+
+<header class="band hero">
+  <nav aria-label="Navigation principale">
+    <a href="#projets">Projets</a>
+    <a href="#parcours">Parcours</a>
+    <a href="#contact">Contact</a>
+    <a href="https://github.com/Wyzae7">GitHub</a>
+  </nav>
+  <div class="hero-grid">
+    <div class="intro">
+      <h1>Yanis Ghalimi</h1>
+      <p class="lead">Élève ingénieur en informatique et intelligence artificielle à Centrale Nantes. Je cherche un <strong>stage de 5 mois à partir de fin mars 2027</strong> en IA, data science ou machine learning.</p>
+      <form id="recherche" role="search">
+        <label for="mot">Quel mot-clé cherchez-vous dans mon parcours ?</label>
+        <div class="champ">
+          <input id="mot" type="search" value="Python" autocomplete="off" spellcheck="false" maxlength="40">
+          <button type="submit">Chercher</button>
+        </div>
+      </form>
+      <div class="puces" id="puces" aria-label="Exemples de mots-clés"></div>
+      <p class="verdict" id="verdict" role="status"></p>
+      <p class="note">Le principe vient de KeyScan, un projet de groupe à Centrale : un mot mal orthographié est « à vérifier », jamais « présent ».</p>
+    </div>
+    <div class="feuille" id="feuille" tabindex="0" role="region" aria-label="Résumé de mon parcours">
+      <h2>Formation</h2>
+      <p><b>École Centrale de Nantes</b>, 2e année, option informatique et intelligence artificielle. Depuis septembre 2025.</p>
+      <p>Cours : deep learning, apprentissage statistique, modélisation probabiliste, programmation GPU, bases de données (SQL), algorithmique avancée, théorie des jeux.</p>
+      <p><b>Classe préparatoire MP</b>, lycée Jeanne d’Albret, Saint-Germain-en-Laye. 2022 à 2025.</p>
+      <h2>Expérience</h2>
+      <p><b>SNCF, stage en data engineering</b>, juillet et août 2026. Pipeline Python de traitement d’articles (validation, géocodage, JSON), carte web en JavaScript avec Leaflet, carte de projets sous Power BI à partir de données Excel.</p>
+      <p><b>Equans</b>, projet tutoré, janvier à juin 2026. Synthèse réglementaire et check-list biodiversité pour les chantiers.</p>
+      <h2>Projets</h2>
+      <p><b>Deep learning</b> avec PyTorch : réseau dense sur MNIST, CNN et ResNet-50 sur des images, LSTM et GloVe sur des avis IMDb.</p>
+      <p><b>KeyScan</b>, en groupe : OCR, recherche textuelle (NLP) et score de confiance sur des PDF et des scans. Python et SQLite.</p>
+      <p><b>WREN</b> : apprentissage par renforcement (Q-learning) pour un capteur autonome, simulateur NumPy et portage en C pour Cortex-M4.</p>
+      <p><b>Sentiments2027</b> : NLP sur un corpus de presse en français et en anglais, avec spaCy et scikit-learn.</p>
+      <p><b>Qualité de l’air</b> : mesures de CO₂ et équation différentielle résolue avec SciPy, pandas et Matplotlib.</p>
+      <h2>Outils et langues</h2>
+      <p>Python (pandas, NumPy, scikit-learn, PyTorch), HTML, CSS, JavaScript, Git, GitHub, GitLab, Power BI, Excel.</p>
+      <p>Français natif, anglais B1, espagnol A2.</p>
+      <h2>Engagement</h2>
+      <p>Avenir Santé, bénévole en réduction des risques. Judo, ceinture noire. Cours particuliers de maths et de physique.</p>
+    </div>
+  </div>
+</header>
+
+<main id="projets">
+  <section class="band bleu" aria-labelledby="t-chiffre">
+    <div class="tete">
+      <h2 id="t-chiffre">Dessinez un chiffre, mon réseau le lit</h2>
+      <p>C’est le réseau dense de mon TP de deep learning : 784 pixels, deux couches cachées de 30 et 20 neurones, 10 sorties. Entraîné avec PyTorch sur MNIST, il reconnaît <strong>96,0 %</strong> des 10 000 images de test. Il tourne ici, dans votre navigateur.</p>
+    </div>
+    <div class="reseau">
+      <div class="dessin">
+        <canvas id="ardoise" width="560" height="560" role="img" aria-label="Zone de dessin : tracez un chiffre de 0 à 9 avec la souris ou le doigt"></canvas>
+        <div class="boutons" id="exemples">
+          <button type="button" id="effacer">Effacer</button>
+        </div>
+      </div>
+      <div class="lecture">
+        <p class="reponse" id="reponse" role="status"></p>
+        <canvas id="neurones" role="img" aria-label="Activité des neurones, de l’image réduite à 28 pixels de côté jusqu’aux dix sorties"></canvas>
+      </div>
+    </div>
+    <p class="liens"><a href="https://github.com/Wyzae7/deep-learning-tps/tree/main/TP2">Voir le code du TP</a></p>
+  </section>
+
+  <section class="band" aria-labelledby="t-resnet">
+    <div class="deux">
+      <div>
+        <h2 id="t-resnet">Peu d’images : mieux vaut un modèle déjà entraîné</h2>
+        <p>Il fallait distinguer chats, chiens, chevaux et humains avec 606 images d’entraînement. Mon réseau convolutif apprend ses images par cœur : 100 % à l’entraînement, mais <mark>64,9 % au mieux</mark> sur les 202 images de validation.</p>
+        <p>J’ai repris un ResNet-50 préentraîné, gelé ses couches et réentraîné la dernière. Il atteint <mark>99,5 % dès la quatrième époque</mark>.</p>
+        <p class="liens"><a href="https://github.com/Wyzae7/deep-learning-tps/tree/main/TP3">Code, images et mesures</a></p>
+      </div>
+      <figure>
+        <figcaption>Précision sur les images de validation, en %, selon l’époque</figcaption>
+        <svg id="g-resnet" class="graphe" role="img" aria-label="ResNet-50 se stabilise à 99,5 % dès l’époque 4. Le CNN plafonne entre 62 et 65 % après l’époque 15."></svg>
+        <details><summary>Voir les chiffres</summary><div class="defile"><table id="tab-resnet"></table></div></details>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band jaune" aria-labelledby="t-air">
+    <div class="tete">
+      <h2 id="t-air">L’air de la cafétéria, mesuré puis simulé</h2>
+      <p>Trois capteurs ont relevé le CO₂ de la cafétéria de Centrale pendant une journée. Une équation relie le nombre de personnes, le volume de la salle et le renouvellement de l’air. Elle suit les mesures avec <strong>7 % d’écart moyen</strong>. Changez les réglages pour voir la suite.</p>
+    </div>
+    <div class="air">
+      <div class="reglages">
+        <label for="vent">Renouvellement de l’air <output id="o-vent" for="vent"></output></label>
+        <input id="vent" type="range" min="0.4" max="6" step="0.05" value="1.75">
+        <label for="foule">Nombre de personnes <output id="o-foule" for="foule"></output></label>
+        <input id="foule" type="range" min="0" max="2" step="0.05" value="1">
+        <p class="pic" id="pic" role="status"></p>
+        <button type="button" id="raz">Revenir à la journée mesurée</button>
+      </div>
+      <figure>
+        <figcaption>CO₂ dans la salle, en ppm, de 9 h à 16 h</figcaption>
+        <svg id="g-air" class="graphe" role="img" aria-label="CO₂ simulé et mesuré au fil de la journée, avec un pic mesuré de 1 060 ppm vers 13 h 40"></svg>
+        <details><summary>Voir les chiffres</summary><div class="defile"><table id="tab-air"></table></div></details>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="t-autres">
+    <h2 id="t-autres">Les autres projets</h2>
+    <div class="labos">
+      <article>
+        <h3>WREN, un capteur qui apprend quand écouter</h3>
+        <p>Un capteur acoustique autonome doit capter le plus d’événements possible sans vider sa batterie. Un agent de Q-learning choisit son rythme d’écoute selon l’heure et l’énergie restante.</p>
+        <p>J’ai un simulateur en Python et des agents en C, sans virgule flottante, qui tiennent dans environ <mark>1,6 Ko de code</mark> pour un Cortex-M4. Reste à les essayer sur une vraie carte.</p>
+        <p class="etat">En cours, en lien avec le LS2N. Dépôt privé.</p>
+      </article>
+      <article>
+        <h3>Sentiments2027, les émotions dans la presse</h3>
+        <p>Comment les médias parlent-ils de la canicule, du covid, de la guerre en Ukraine et de l’IA, et comment ce ton change-t-il avec le temps ?</p>
+        <p>Le corpus est prêt : <mark>5 041 textes</mark> en français et en anglais, avec contrôles de qualité et guide d’annotation. L’analyse des émotions commence.</p>
+        <p class="etat">En cours, avec le laboratoire AAU. Dépôt privé.</p>
+      </article>
+    </div>
+    <ul class="liste">
+      <li><h3>KeyScan</h3><p>Une application Windows et Mac qui retrouve des mots-clés dans des PDF, des scans et des photos, avec la page, le mot encadré et un score de confiance. Tout reste sur l’ordinateur.</p><p class="etat">Projet de groupe, Centrale Nantes<br><a href="https://github.com/Majic04/KEYSCAN">Dépôt du groupe</a></p></li>
+      <li><h3>Avis de cinéma</h3><p>Des réseaux LSTM classent les critiques IMDb en positives ou négatives. J’y compare plusieurs architectures et des vecteurs de mots GloVe préentraînés.</p><p class="etat">TP de deep learning<br><a href="https://github.com/Wyzae7/deep-learning-tps/tree/main/TP4">Code du TP</a></p></li>
+      <li><h3>Biodiversité sur chantier</h3><p>À cinq, nous avons condensé le droit de l’environnement en une check-list recto verso pour Equans. Elle a été diffusée à une équipe terrain de 100 à 200 personnes.</p><p class="etat">Projet tutoré, Centrale Nantes et Equans</p></li>
+    </ul>
+  </section>
+</main>
+
+<section class="band parcours" id="parcours" aria-labelledby="t-parcours">
+  <h2 id="t-parcours">Parcours</h2>
+  <ol class="ligne">
+    <li><span>2022 à 2025</span><h3>Classe préparatoire MP</h3><p>Lycée Jeanne d’Albret, Saint-Germain-en-Laye. TIPE sur la physique du skateboard : ollie, stabilité en virage et dérapage contrôlé.</p></li>
+    <li><span>Depuis septembre 2025</span><h3>Centrale Nantes</h3><p>Cycle ingénieur, option informatique et intelligence artificielle.</p></li>
+    <li><span>Juillet et août 2026</span><h3>Stage à la SNCF</h3><p>Prototype de veille sur les trains autonomes : pipeline Python, carte mondiale filtrable et carte Power BI des projets, du niveau d’automatisation 0 à 4.</p></li>
+    <li class="suite"><span>Fin mars 2027</span><h3>Votre équipe ?</h3><p>Stage de 5 mois en IA, data science ou machine learning.</p></li>
+  </ol>
+  <div class="cote">
+    <p><b>Judo.</b> Ceinture noire, compétitions de niveau national. Organisation et arbitrage au club USML de 2017 à 2022.</p>
+    <p><b>Avenir Santé.</b> Bénévole en réduction des risques en milieu festif depuis 2025.</p>
+    <p><b>Cours particuliers.</b> Maths et physique, du collège à la L2, depuis trois ans.</p>
+  </div>
+</section>
+
+<footer class="band jaune pied" id="contact">
+  <h2>Un stage à me proposer ?</h2>
+  <p class="mail"><a href="mailto:yanisghalimi@gmail.com">yanisghalimi@gmail.com</a></p>
+  <div class="boutons">
+    <button type="button" id="copier">Copier l’adresse</button>
+    <a class="bouton" href="https://github.com/Wyzae7">GitHub : Wyzae7</a>
+  </div>
+  <p class="note">Ce site ne dépose aucun cookie. Vos dessins et vos recherches restent dans votre navigateur.</p>
+</footer>
+<script src="donnees.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

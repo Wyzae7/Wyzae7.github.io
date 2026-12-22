@@ -1,0 +1,106 @@
+@font-face{font-family:Syne;src:url(fonts/syne-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Outfit;src:url(fonts/outfit-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Outfit;src:url(fonts/outfit-latin-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1EFF,U+2080-2089}
+:root{color-scheme:light;--jaune:#ffdf3d;--bleu:#1b3bdb;--bleu-nuit:#0f2391;--encre:#14162b;--doux:#555a73;--trait:#d9dbe6;--orange:#c8420c;--titre:Syne,"Arial Black",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--encre);font:400 17px/1.55 Outfit,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
+h1,.band>h2,.tete h2,.deux h2{font-family:var(--titre);font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(42px,6.4vw,84px)}
+.band>h2,.tete h2,.deux h2{font-size:clamp(30px,3.7vw,48px)}
+h3{font-size:21px;line-height:1.25;font-weight:650}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:4px}
+a:hover{text-decoration-thickness:4px}
+:focus-visible{outline:3px solid var(--bleu);outline-offset:3px;border-radius:4px}
+.bleu :focus-visible{outline-color:var(--jaune)}
+.skip{position:absolute;left:-999px;background:#fff;padding:12px;z-index:9}.skip:focus{left:8px;top:8px}
+.band{padding:clamp(56px,7vw,104px) max(5vw,18px,calc((100vw - 1240px)/2))}
+.jaune,.hero{background:var(--jaune)}
+.bleu{background:var(--bleu);color:#fff}
+mark{color:inherit;background:linear-gradient(var(--jaune),var(--jaune)) 0 70%/100% 78% no-repeat;padding:0 .15em;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+button,.bouton{font:600 16px/1 Outfit,"Segoe UI",sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:2px solid var(--encre);background:transparent;color:var(--encre);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+button:hover,.bouton:hover{background:var(--encre);color:#fff}
+.boutons{display:flex;flex-wrap:wrap;gap:10px}
+.note{font-size:15px;max-width:56ch}
+
+.hero{padding-top:14px;padding-bottom:clamp(36px,4vw,60px)}
+nav{display:flex;flex-wrap:wrap;gap:4px 26px;justify-content:flex-end;margin-bottom:clamp(20px,3vw,44px)}
+nav a{padding:10px 0;font-weight:550;text-decoration:none}nav a:hover{text-decoration:underline;text-decoration-thickness:3px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,76px);align-items:center}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.45;margin:20px 0 28px;max-width:34em}
+form label{font-weight:600;display:block;margin-bottom:8px}
+.champ{display:flex;gap:8px;max-width:520px}
+.champ input{flex:1;font:500 18px Outfit,"Segoe UI",sans-serif;height:52px;padding:0 16px;border:2px solid var(--encre);border-radius:8px;background:#fff;color:var(--encre)}
+.champ button{height:52px;background:var(--encre);color:#fff}.champ button:hover{background:var(--bleu);border-color:var(--bleu)}
+.puces{display:flex;flex-wrap:wrap;gap:0 18px;margin:6px 0 10px}
+.puces button{border:0;padding:0;font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.puces button:hover{background:none;color:var(--encre);text-decoration-thickness:4px}
+.verdict{font-size:19px;min-height:3.1em;max-width:32em}.verdict b{font-weight:700}
+.feuille{background:#fff;padding:clamp(22px,2.6vw,38px);height:min(620px,78vh);overflow-y:auto;border-radius:3px;box-shadow:0 1px 0 #0002,0 22px 44px -18px #5a4a0088;font-size:16px;line-height:1.5;position:relative}
+.feuille h2{font-size:18px;font-weight:700;color:var(--bleu);margin:20px 0 6px}.feuille h2:first-child{margin-top:0}
+.feuille p+p{margin-top:8px}
+.feuille mark{outline:2px solid var(--bleu);outline-offset:1px;background:var(--jaune);animation:trace .45s both}
+.feuille mark.flou{outline-style:dashed;background:#fff3b0}
+@keyframes trace{from{background-size:0 78%;outline-color:transparent}}
+
+.tete{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(28px,5vw,76px);align-items:end;margin-bottom:clamp(28px,4vw,52px)}
+.tete p{max-width:60ch}
+.reseau{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,4vw,60px)}
+#ardoise{display:block;width:100%;aspect-ratio:1;background:var(--bleu-nuit);border-radius:12px;touch-action:none;cursor:crosshair}
+.dessin .boutons{margin-top:14px}
+.bleu button{border-color:#fff;color:#fff;min-width:44px;padding:0 15px}.bleu button:hover{background:#fff;color:var(--bleu)}
+.reponse{font-size:clamp(20px,2vw,26px);font-weight:600;min-height:1.5em;margin-bottom:8px}
+#neurones{display:block;width:100%;height:360px}
+.liens{margin-top:22px;font-weight:600}
+
+.deux{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,5vw,76px);align-items:center}
+.deux p{margin-top:18px;max-width:58ch}
+figcaption{font-weight:600;margin-bottom:8px}
+.graphe{display:block;width:100%;height:340px;overflow:visible;touch-action:pan-y}
+.graphe text{font:500 14px Outfit,"Segoe UI",sans-serif;fill:var(--encre)}
+.graphe .axe{fill:var(--doux)}.jaune .graphe .axe{fill:#4d4720}
+.graphe .bulle{font-weight:650}
+details{margin-top:10px;font-size:15px}summary{cursor:pointer;padding:10px 0;font-weight:550}
+.defile{max-height:260px;overflow:auto}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:5px 20px 5px 0;border-bottom:1px solid #14162b26}
+
+.air{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,5vw,76px)}
+.reglages label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;font-weight:600}
+output{font-weight:500}
+input[type=range]{width:100%;height:44px;margin:0 0 14px;accent-color:var(--encre);cursor:pointer}
+.pic{font-size:20px;line-height:1.4;margin:6px 0 20px;min-height:5.6em}
+
+.labos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,76px);margin:32px 0 48px}
+.labos h3{font-size:25px}.labos p{margin-top:12px}
+.etat{color:var(--doux);font-size:15px}
+.liste{list-style:none}
+.liste li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) minmax(0,1.1fr);gap:8px clamp(20px,3vw,48px);padding:24px 0;border-top:2px solid var(--encre)}
+
+.parcours{background:var(--encre);color:#fff}
+.parcours :focus-visible{outline-color:var(--jaune)}
+.ligne{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:44px 0 48px}
+.ligne li{border-top:6px solid #fff;padding:26px 26px 0 0;position:relative}
+.ligne li::before{content:"";position:absolute;top:-14px;left:0;width:22px;height:22px;border-radius:50%;background:var(--encre);border:6px solid #fff}
+.ligne .suite{border-top-style:dashed;border-color:var(--jaune)}.ligne .suite::before{background:var(--jaune);border-color:var(--jaune)}
+.ligne span{color:var(--jaune);font-weight:550}.ligne h3{margin:4px 0 8px}.ligne p{font-size:16px}
+.cote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(24px,4vw,56px)}
+.mail{font-size:clamp(20px,3.4vw,40px);font-weight:600;margin:22px 0 26px;overflow-wrap:anywhere}
+.pied .note{margin-top:34px}
+
+@media(max-width:900px){
+ .hero-grid,.tete,.deux,.air,.labos{grid-template-columns:minmax(0,1fr)}
+ .feuille{height:400px}.verdict{min-height:0;margin-bottom:12px}
+ .liste li{grid-template-columns:minmax(0,1fr)}
+ .ligne{grid-template-columns:minmax(0,1fr);margin-left:10px}
+ .ligne li{border-top:0;border-left:6px solid #fff;padding:0 0 34px 28px}
+ .ligne li::before{top:2px;left:-14px}.ligne .suite{border-left-style:dashed;padding-bottom:0}
+ .cote{grid-template-columns:minmax(0,1fr)}.pic{min-height:0}
+}
+@media(max-width:700px){
+ .reseau{grid-template-columns:minmax(0,1fr)}
+ nav{justify-content:space-between;gap:0 12px}.graphe{height:280px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.feuille mark{animation:none}}
+@media print{.bleu,.air,.graphe,form,.puces{display:none}.feuille{height:auto;box-shadow:none}}

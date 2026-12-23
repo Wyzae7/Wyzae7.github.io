@@ -1,6 +1,6 @@
 # Portfolio de Yanis Ghalimi
 
-Site statique : HTML, CSS et JavaScript, sans framework ni traceur. En ligne sur <https://wyzae7.github.io/>.
+Site statique : HTML, CSS et JavaScript, sans framework ni traceur. En ligne sur <https://yanis-ghalimi.vercel.app/>.
 
 | Fichier | Rôle |
 | --- | --- |
